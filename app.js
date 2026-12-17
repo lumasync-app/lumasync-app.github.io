@@ -1,5 +1,5 @@
 (() => {
-  const RELEASE_API = "https://api.github.com/repos/shijiatongxue/LumaSync-releases/releases/latest";
+  const RELEASE_API = "https://api.github.com/repos/lumasync-app/LumaSync-releases/releases/latest";
 
   const I18N = {
     zh: {
