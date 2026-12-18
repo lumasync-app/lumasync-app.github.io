@@ -356,6 +356,63 @@
     }
   }
 
+  // Cookie-free, privacy-preserving website analytics (zero cookies, zero PII)
+  const TRACK_ENDPOINT = "https://cloudbase-sh-d1gv5ic4p909e0a3c-1307850796.ap-shanghai.app.tcloudbase.com/lumasync-license/track";
+
+  function detectDeviceBucket() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod|Android|Mobile/i.test(ua)) return "mobile";
+    if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
+    if (/Windows/i.test(ua)) return "windows";
+    if (/Linux/i.test(ua)) return "linux";
+    return "other";
+  }
+
+  function trackSiteEvent(eventType, label) {
+    try {
+      const host = location.hostname || "";
+      if (location.protocol === "file:" || host === "localhost" || host === "127.0.0.1") return;
+      const params = new URLSearchParams(location.search || "");
+      const payload = JSON.stringify({
+        event_type: eventType,
+        path: location.pathname || "/",
+        label: label || "",
+        referrer: document.referrer || "",
+        utm_source: params.get("utm_source") || "",
+        utm_medium: params.get("utm_medium") || "",
+        utm_campaign: params.get("utm_campaign") || "",
+        lang: currentLang,
+        device: detectDeviceBucket()
+      });
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(TRACK_ENDPOINT, blob)) return;
+      }
+      fetch(TRACK_ENDPOINT, {
+        method: "POST",
+        mode: "cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: payload
+      }).catch(() => {});
+    } catch {
+      // Never affect page interaction
+    }
+  }
+
+  document.querySelectorAll(".download-link").forEach((a) => {
+    a.addEventListener("click", () => {
+      trackSiteEvent("download_click", a.getAttribute("data-track-label") || "download");
+    });
+  });
+
+  document.querySelectorAll("[data-track-outbound]").forEach((a) => {
+    a.addEventListener("click", () => {
+      trackSiteEvent("outbound_click", a.getAttribute("data-track-outbound") || "outbound");
+    });
+  });
+
   applyLanguage(currentLang);
   loadLatestRelease();
+  trackSiteEvent("pageview", "");
 })();
