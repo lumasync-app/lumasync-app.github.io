@@ -189,6 +189,16 @@
         el.innerHTML = dict[key];
       }
     });
+    const realShot = document.getElementById("real-shot-img");
+    if (realShot) {
+      realShot.setAttribute("src", lang === "en" ? "/assets/popover-real-en.jpg" : "/assets/popover-real.jpg");
+      realShot.setAttribute(
+        "alt",
+        lang === "en"
+          ? "LumaSync macOS menu bar popover syncing MacBook built-in display with DELL S2722QC over native DDC"
+          : "LumaSync macOS 菜单栏实机界面，MacBook Pro 与 DELL S2722QC 硬件 DDC 亮度同步"
+      );
+    }
     updateDemoUI();
   }
 
