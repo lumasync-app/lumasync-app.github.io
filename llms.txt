@@ -1,0 +1,23 @@
+# LumaSync
+
+> Minimal, rock-solid macOS menu bar utility for Apple Silicon (M1–M4) that automatically synchronizes MacBook built-in display brightness with external monitors via native DDC/CI hardware control and sub-zero software dimming.
+
+- Website: https://lumasync.shijia.dev/
+- Releases & Downloads: https://github.com/lumasync-app/LumaSync-releases/releases
+- Privacy Policy: https://lumasync.shijia.dev/privacy.html
+- Terms of Service: https://lumasync.shijia.dev/terms.html
+- 14-Day Refund Policy: https://lumasync.shijia.dev/refund.html
+- Support Email: imshijia@163.com
+
+## Key Features
+- **Native Apple Silicon DDC/CI (IOAVService)**: Lossless hardware backlight control across 15%–100% with zero color distortion.
+- **Sub-Zero Dimming (0%–15%)**: Seamlessly relays to software Gamma dimming below hardware 0% backlight so external monitors go truly dim at night, restoring factory ColorSync tables cleanly when raised or quit.
+- **Self-Healing Resilience**: Dedicated background serial DDC queue with debounce/rate limiting; automatically reconnects after macOS sleep/wake, dock hot-plugging, and monitor input switching without manual "Reconnect" buttons.
+- **Per-Monitor Brightness Offsets**: Save independent -40% to +40% brightness offsets per external display (with magnetic 0% snap and one-click reset).
+- **Clamshell & Desktop F1/F2 Keys**: Intercepts brightness media keys in clamshell mode or on Mac mini / Mac Studio with a clean native 16-step HUD.
+- **Native, Lightweight, Notarized**: Built in Swift 6 for macOS 14+ (Apple Silicon M1–M4), Apple Developer ID signed & notarized, Sparkle 2 auto-updates, 8 languages (English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish), zero app telemetry.
+
+## Comparison & Positioning
+- Lighter and simpler than BetterDisplay ($22) and Lunar ($23) for users who only want effortless, rock-solid multi-display brightness sync.
+- Designed to eliminate sleep/wake dropouts and menu clutter commonly experienced with MonitorControl.
+- Pricing: Free during public beta; v1.0 official release will be a 14-day full-featured free trial + $5.99 USD one-time lifetime license (up to 3 personal Macs, no subscription, 14-day no-questions-asked refund).

@@ -3,14 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LumaSync — 外接屏亮度，本该无感同步</title>
-  <meta name="description" content="极简、稳定的 macOS 多屏亮度同步工具。Apple Silicon 原生 DDC/CI 硬件同步 + 0% 极暗软件接力，休眠自动恢复，已通过 Apple 公证。" />
+  <title>LumaSync — macOS 外接显示器亮度同步工具 | Native DDC/CI Brightness Sync</title>
+  <meta name="description" content="LumaSync 是专为 Apple Silicon（M1–M4）打造的极简 macOS 外接显示器亮度同步工具。原生 DDC/CI 硬件调光 + 0% 极暗软件接力，休眠唤醒自动恢复，合盖支持 F1/F2 亮度键，已通过 Apple 公证。" />
+  <meta name="keywords" content="LumaSync, macOS 外接显示器亮度同步, Mac 外接屏调亮度, Apple Silicon DDC/CI, MonitorControl 替代, BetterDisplay 替代, Lunar 替代, macOS brightness sync, external monitor brightness Mac, clamshell F1 F2 brightness" />
+  <meta name="author" content="Shi Jia" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#E84E24" />
+  <link rel="canonical" href="https://lumasync.shijia.dev/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://lumasync.shijia.dev/" />
+  <link rel="alternate" hreflang="en" href="https://lumasync.shijia.dev/" />
+  <link rel="alternate" hreflang="x-default" href="https://lumasync.shijia.dev/" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LumaSync" />
+  <meta property="og:url" content="https://lumasync.shijia.dev/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="LumaSync — External display brightness, effortlessly in sync." />
-  <meta property="og:description" content="Minimal, rock-solid macOS multi-display brightness sync for Apple Silicon. Native hardware DDC/CI, sub-zero dimming, Apple Notarized." />
-  <meta property="og:image" content="assets/icon.png" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:description" content="Minimal, rock-solid macOS multi-display brightness sync for Apple Silicon (M1–M4). Native hardware DDC/CI, 0% sub-zero dimming, clamshell F1/F2 keys, Apple Notarized." />
+  <meta property="og:image" content="https://lumasync.shijia.dev/assets/og-card.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LumaSync — Minimal macOS external display brightness sync utility with native DDC/CI control" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LumaSync — External display brightness, effortlessly in sync." />
+  <meta name="twitter:description" content="Minimal macOS multi-display brightness sync for Apple Silicon (M1–M4). Native DDC/CI hardware control + 0% sub-zero dimming, Apple Notarized." />
+  <meta name="twitter:image" content="https://lumasync.shijia.dev/assets/og-card.jpg" />
+  <meta name="twitter:image:alt" content="LumaSync macOS menu bar popover syncing MacBook and external monitor brightness" />
+
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "LumaSync",
+          "alternateName": "LumaSync for macOS",
+          "description": "Minimal, rock-solid macOS menu bar utility for Apple Silicon (M1–M4) that automatically synchronizes MacBook built-in display brightness to external monitors via native DDC/CI hardware control and sub-zero software dimming.",
+          "url": "https://lumasync.shijia.dev/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "macOS 14.0 or later (Apple Silicon M1, M2, M3, M4)",
+          "softwareVersion": "0.4.2",
+          "fileSize": "4.7MB",
+          "downloadUrl": "https://github.com/lumasync-app/LumaSync-releases/releases/download/v0.4.2/LumaSync-v0.4.2.dmg",
+          "installUrl": "https://lumasync.shijia.dev/",
+          "releaseNotes": "https://github.com/lumasync-app/LumaSync-releases/releases",
+          "image": "https://lumasync.shijia.dev/assets/og-card.jpg",
+          "screenshot": "https://lumasync.shijia.dev/assets/popover-real.jpg",
+          "inLanguage": ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de", "fr", "es"],
+          "featureList": [
+            "Native Apple Silicon IOAVService DDC/CI hardware backlight control",
+            "Seamless sub-zero software Gamma dimming below 15% with automatic ColorSync restoration",
+            "Automatic self-healing reconnect after macOS sleep/wake and dock hot-plugging",
+            "Independent per-monitor brightness offsets (-40% to +40%)",
+            "Clamshell and desktop F1/F2 media brightness key interception with native 16-step HUD",
+            "Apple Developer ID signed, notarized, and Sparkle 2 auto-updating"
+          ],
+          "author": {
+            "@type": "Person",
+            "name": "Shi Jia",
+            "url": "https://shijia.dev/"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "5.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Free during public beta; v1.0 one-time lifetime license ($5.99 USD for up to 3 Macs, includes 14-day free trial and 14-day refund policy)."
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "支持哪些外接显示器与连接方式？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "支持绝大多数支持 DDC/CI 的外接显示器（Dell、LG、BenQ、三星、华硕、华为、小米等）以及 Apple 原厂 Studio Display / Pro Display XDR。Type-C 直连、DisplayPort、雷电拓展坞与大部分 HDMI 均可硬件控光；如果遇到 DisplayLink 等不支持 DDC 的设备，LumaSync 会自动切换为软件调光兜底，绝不闪退。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么不支持 Intel Mac？为什么不在 Mac App Store？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "LumaSync 专注于为 Apple Silicon（M1–M4）打磨最稳定的原生 IOAVService 硬件控制。同时因为 macOS App Store 沙盒机制禁止读取系统亮度与 DDC 硬件通信（BetterDisplay、Lunar、MonitorControl 均因此不在商店），LumaSync 采用独立官网分发，并已完成 Apple Developer ID 签名与在线公证。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么显示器亮度调到 0% 还是不够暗的问题被解决了？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "外接显示器的物理背光在硬件 0% 时通常仍保留 40–60 nits 底光。LumaSync 在 15%–100% 仅使用无损硬件背光；当你继续调低到 15% 以下时，自动由系统软件 Gamma 接力平滑压暗至接近黑屏，调回 15% 以上或退出应用时自动完整恢复原厂色彩表。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "支持哪些语言？怎么切换？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "原生支持 8 种语言（简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español），默认自动跟随 macOS 系统语言。你也可以在「系统设置 → 通用 → 语言与地区 → 应用程序」中单独为 LumaSync 指定语言。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -37,7 +148,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-icon-wrap">
-          <img src="assets/icon.png" alt="LumaSync App Icon" class="hero-icon" width="96" height="96" />
+          <img src="assets/icon-288.png" alt="LumaSync App Icon" class="hero-icon" width="96" height="96" fetchpriority="high" decoding="async" />
         </div>
 
         <div class="pill-badge">
@@ -280,7 +391,9 @@
             alt="LumaSync macOS menu bar popover syncing MacBook built-in display with DELL S2722QC"
             class="real-shot-img"
             width="340"
+            height="312"
             loading="lazy"
+            decoding="async"
           />
           <figcaption class="real-shot-caption" data-i18n="shot.caption">
             macOS 实机菜单栏界面 · MacBook Pro + DELL S2722QC 硬件 DDC 同步

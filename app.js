@@ -3,7 +3,8 @@
 
   const I18N = {
     zh: {
-      pageTitle: "LumaSync — 外接屏亮度，本该无感同步",
+      pageTitle: "LumaSync — macOS 外接显示器亮度同步工具 | Native DDC/CI Brightness Sync",
+      pageDescription: "LumaSync 是专为 Apple Silicon（M1–M4）打造的极简 macOS 外接显示器亮度同步工具。原生 DDC/CI 硬件调光 + 0% 极暗软件接力，休眠唤醒自动恢复，合盖支持 F1/F2 亮度键，已通过 Apple 公证。",
       toggleBtn: "EN",
       "nav.features": "特性",
       "nav.compare": "对比",
@@ -83,7 +84,8 @@
       "telemetry.gamma": (g) => `硬件 0% · 软件 Gamma ${g}%`
     },
     en: {
-      pageTitle: "LumaSync — External display brightness, effortlessly in sync.",
+      pageTitle: "LumaSync — macOS External Monitor Brightness Sync (Native DDC/CI)",
+      pageDescription: "Minimal, rock-solid macOS menu bar app for Apple Silicon (M1–M4) that syncs external monitor brightness via native DDC/CI hardware control, 0% sub-zero dimming, and clamshell F1/F2 keys.",
       toggleBtn: "中文",
       "nav.features": "Features",
       "nav.compare": "Compare",
@@ -164,13 +166,20 @@
     }
   };
 
-  let currentLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  const urlLang = (new URLSearchParams(location.search || "").get("lang") || "").toLowerCase();
+  let currentLang = urlLang === "en" || urlLang === "zh"
+    ? urlLang
+    : ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
 
   function applyLanguage(lang) {
     currentLang = lang;
     const dict = I18N[lang];
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = dict.pageTitle;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta && dict.pageDescription) {
+      descMeta.setAttribute("content", dict.pageDescription);
+    }
     document.getElementById("lang-toggle").textContent = dict.toggleBtn;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
