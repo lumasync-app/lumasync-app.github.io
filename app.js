@@ -167,9 +167,10 @@
   };
 
   const urlLang = (new URLSearchParams(location.search || "").get("lang") || "").toLowerCase();
+  const isEnPath = location.pathname === "/en" || location.pathname.startsWith("/en/");
   let currentLang = urlLang === "en" || urlLang === "zh"
     ? urlLang
-    : ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+    : (isEnPath ? "en" : "zh");
 
   function applyLanguage(lang) {
     currentLang = lang;
