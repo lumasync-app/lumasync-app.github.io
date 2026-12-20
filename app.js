@@ -376,17 +376,8 @@
     }
   }
 
-  // Cookie-free, privacy-preserving website analytics (zero cookies, zero PII)
-  const TRACK_ENDPOINT = "https://cloudbase-sh-d1gv5ic4p909e0a3c-1307850796.ap-shanghai.app.tcloudbase.com/lumasync-license/track";
-
-  function detectDeviceBucket() {
-    const ua = navigator.userAgent || "";
-    if (/iPhone|iPad|iPod|Android|Mobile/i.test(ua)) return "mobile";
-    if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
-    if (/Windows/i.test(ua)) return "windows";
-    if (/Linux/i.test(ua)) return "linux";
-    return "other";
-  }
+  // Unified cookie-free, privacy-preserving website analytics (zero cookies, zero PII)
+  const TRACK_ENDPOINT = "https://cloudbase-sh-d1gv5ic4p909e0a3c.service.tcloudbase.com/analytics/track";
 
   function trackSiteEvent(eventType, label) {
     try {
@@ -394,15 +385,16 @@
       if (location.protocol === "file:" || host === "localhost" || host === "127.0.0.1") return;
       const params = new URLSearchParams(location.search || "");
       const payload = JSON.stringify({
-        event_type: eventType,
+        app: "lumasync",
+        source: "web",
+        event: eventType,
         path: location.pathname || "/",
         label: label || "",
         referrer: document.referrer || "",
         utm_source: params.get("utm_source") || "",
         utm_medium: params.get("utm_medium") || "",
         utm_campaign: params.get("utm_campaign") || "",
-        lang: currentLang,
-        device: detectDeviceBucket()
+        lang: currentLang
       });
       if (navigator.sendBeacon) {
         const blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
